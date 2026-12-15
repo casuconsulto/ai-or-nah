@@ -3,7 +3,7 @@
 :root {
   --bg: #07080a;
   --fg: #e8f5e9;
-  --muted: #8a9a8d;
+  --muted: #a9bdac;
   --green: #39ff6a;
   --pink: #ff2e88;
   --cyan: #22d3ee;
@@ -15,9 +15,9 @@ html { color-scheme: dark; }
 body {
   margin: 0;
   background:
-    radial-gradient(circle, rgba(57,255,106,.07) 1px, transparent 1.6px)
+    radial-gradient(circle, rgba(57,255,106,.045) 1px, transparent 1.6px)
       0 0 / 14px 14px,
-    repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px,
+    repeating-linear-gradient(0deg, rgba(255,255,255,.011) 0 1px,
       transparent 1px 4px),
     var(--bg);
   color: var(--fg);
@@ -29,7 +29,12 @@ body {
 main {
   max-width: 640px;
   margin: 0 auto;
-  padding: 28px 18px 90px;
+  /* bottom padding clears the fixed dev pill (+ safe area) so the
+     last content can scroll fully above it */
+  padding: 28px 18px calc(150px + env(safe-area-inset-bottom));
+}
+#ask1, #ask2, #reveal, #copy {
+  scroll-margin-bottom: calc(84px + env(safe-area-inset-bottom));
 }
 h1 {
   font-size: clamp(28px, 8vw, 44px);
@@ -96,7 +101,7 @@ a { color: var(--cyan); }
 #copy {
   margin-top: 48px; padding-top: 22px;
   border-top: 1px dashed var(--border);
-  color: #c9d8cb; font-size: 16px;
+  color: #dce9de; font-size: 16px;
 }
 #copy .credit { color: var(--muted); font-size: 14px; }
 
@@ -108,4 +113,15 @@ a { color: var(--cyan); }
   background: var(--pink); color: #fff;
   font-size: 13px; padding: 6px 12px; border-radius: 999px;
   pointer-events: none;
+}
+
+/* phone: shrink the embed + tighten stage 2 so the second
+   question and its buttons are reachable without hunting */
+@media (max-width: 520px) {
+  #embed-wrap iframe { height: 124px; }
+  #ask2 h2 { margin: 18px 0 10px; }
+  #instrumental-date { margin: 0 0 10px; }
+  .answer { min-height: 84px; }
+  main { padding-top: 20px; }
+  .sub { margin-bottom: 18px; }
 }
