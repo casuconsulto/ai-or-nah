@@ -59,7 +59,9 @@ function loadSong() {
   $("play-icon").textContent = "▶";
   $("play-label").textContent = "play the song";
   $("progress-fill").style.width = "0%";
-  $("time").textContent = "0:00 / 0:00";
+  // placeholder until metadata lands (current pair is 4:02;
+  // loadedmetadata overwrites with the real duration)
+  $("time").textContent = "0:00 / 4:02";
   $("embed-wrap").replaceChildren();
 }
 
@@ -90,7 +92,13 @@ document.querySelectorAll(".answer").forEach((btn) => {
   btn.addEventListener("click", () => {
     state = answer(state, btn.dataset.answer);
     render();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    // bring the new stage to the top of the viewport so its
+    // question + buttons aren't below the fold (ask2 especially,
+    // after the embed)
+    const stage = $(state.phase);
+    if (stage) {
+      stage.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   });
 });
 
