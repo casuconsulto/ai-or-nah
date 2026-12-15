@@ -104,6 +104,15 @@ a { color: var(--cyan); }
   color: #dce9de; font-size: 16px;
 }
 #copy .credit { color: var(--muted); font-size: 14px; }
+/* explanation arrives with the reveal, not before */
+#copy:not([hidden]) { animation: copy-in .6s ease-out; }
+@keyframes copy-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #copy:not([hidden]) { animation: none; }
+}
 
 #dev-pill {
   position: fixed;

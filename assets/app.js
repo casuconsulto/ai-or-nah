@@ -11,6 +11,50 @@ let state = createQuiz(0);
 
 function pair() { return PAIRS[state.pairIndex]; }
 
+// the explanation only exists in the dom after the reveal —
+// visible at the bottom from the start, it ruins the quiz.
+const EXPLANATION = [
+  "yeah, i fed it a beat and it did the rest. that's what " +
+    "happens when you feed a rapper a beat. that's what happens " +
+    "when you hand another producer a beat. the creative seed " +
+    "is still planted — it just grows in someone else's hands. " +
+    "the only difference is these hands belong to a machine.",
+  "using ai music doesn't mean giving up creative control " +
+    "completely to the machine. if you think that's all it is, " +
+    "you've never really used it to its full extent. hell, i " +
+    "haven't used it to its full extent. but i know it's more " +
+    "than just vibes, and you can pilot it with intent — more " +
+    "intent than the proud creative mind wants to believe you can.",
+  "a collaborator is a tool with a poorly defined control surface.",
+];
+
+function renderExplanation() {
+  const copy = $("copy");
+  if (state.phase !== "reveal") {
+    copy.replaceChildren();
+    copy.hidden = true;
+    return;
+  }
+  if (!copy.firstChild) {
+    for (const text of EXPLANATION) {
+      const p = document.createElement("p");
+      p.textContent = text;
+      copy.appendChild(p);
+    }
+    const credit = document.createElement("p");
+    credit.className = "credit";
+    credit.append("control-surface framing sharpened arguing with ");
+    const a = document.createElement("a");
+    a.href = "https://michaelbetancourt.com";
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = "Michael Betancourt";
+    credit.append(a, ".");
+    copy.appendChild(credit);
+  }
+  copy.hidden = false;
+}
+
 function fmt(s) {
   if (!isFinite(s)) return "0:00";
   const m = Math.floor(s / 60);
@@ -51,6 +95,8 @@ function render() {
     $("suno-link").href = p.song.sunoUrl;
     $("sc-link").href = p.instrumental.soundcloudUrl;
   }
+
+  renderExplanation();
 }
 
 function loadSong() {
