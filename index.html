@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ai music or nah?</title>
+<meta name="description" content="ai music or nah?... but wait, what about...">
+<meta property="og:title" content="ai music or nah?">
+<meta property="og:description" content="ai music or nah?... but wait, what about...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai-or-nah.casuconsulto.click/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#07080a">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <h1>ai music or nah?<span class="blink">_</span></h1>
+    <p class="sub">listen. then answer honestly. then answer again.</p>
+  </header>
+
+  <section id="stage" aria-live="polite">
+    <div id="player-wrap">
+      <button id="play" type="button" aria-label="play the song">
+        <span id="play-icon">▶</span>
+        <span id="play-label">play the song</span>
+      </button>
+      <div id="progress" aria-hidden="true"><div id="progress-fill"></div></div>
+      <p id="time" aria-hidden="true">0:00 / 0:00</p>
+      <audio id="song" preload="metadata"></audio>
+    </div>
+
+    <div id="ask1">
+      <h2>ai music or nah?</h2>
+      <div class="answers">
+        <button type="button" class="answer ai" data-answer="ai">ai</button>
+        <button type="button" class="answer nah" data-answer="nah">nah</button>
+      </div>
+    </div>
+
+    <div id="ask2" hidden>
+      <h2 id="lean-in"></h2>
+      <p id="instrumental-date"></p>
+      <div id="embed-wrap"></div>
+      <h2 id="second-question"></h2>
+      <div class="answers">
+        <button type="button" class="answer ai" data-answer="ai">ai</button>
+        <button type="button" class="answer nah" data-answer="nah">nah</button>
+      </div>
+    </div>
+
+    <div id="reveal" hidden>
+      <h2 id="reveal-text"></h2>
+      <p id="pair-line"></p>
+      <p><a id="suno-link" href="#" target="_blank" rel="noopener">the song on Suno</a>
+         · <a id="sc-link" href="#" target="_blank" rel="noopener">the instrumental on SoundCloud</a></p>
+      <button type="button" id="again">wanna try again?</button>
+    </div>
+  </section>
+
+  <footer id="copy">
+    <p>yeah, i fed it a beat and it did the rest. that's what
+    happens when you feed a rapper a beat. that's what happens when
+    you hand another producer a beat. the creative seed is still
+    planted — it just grows in someone else's hands. the only
+    difference is these hands belong to a machine.</p>
+    <p>using ai music doesn't mean giving up creative control
+    completely to the machine. if you think that's all it is,
+    you've never really used it to its full extent. hell, i haven't
+    used it to its full extent. but i know it's more than just
+    vibes, and you can pilot it with intent — more intent than the
+    proud creative mind wants to believe you can.</p>
+    <p>a collaborator is a tool with a poorly defined control
+    surface.</p>
+    <p class="credit">control-surface framing sharpened arguing with
+    <a href="https://michaelbetancourt.com" target="_blank" rel="noopener">Michael Betancourt</a>.</p>
+  </footer>
+</main>
+<div id="dev-pill" hidden>(under development)</div>
+<script type="module" src="/assets/app.js"></script>
+</body>
+</html>
