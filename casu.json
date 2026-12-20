@@ -1,0 +1,17 @@
+{
+  "embed": {
+    "web": true,
+    "identity": {
+      "title": "ai music or nah?",
+      "description": "ai music or nah?... but wait, what about...",
+      "canonical_url": "https://ai-or-nah.casuconsulto.click/",
+      "image": "https://ai-or-nah.casuconsulto.click/og-image.png",
+      "image_alt": "ai music or nah? title card",
+      "twitter_card": "summary_large_image",
+      "theme_color": "#07080a",
+      "favicon": "/assets/icon.svg",
+      "manifest": "/manifest.webmanifest"
+    },
+    "image_asset": "og-image.png"
+  }
+}
