@@ -1,53 +1,65 @@
 # ai-or-nah
 
-"ai music or nah?... but wait, what about..."
+a small quiz web page about AI-generated music, live at
+https://ai-or-nah.casuconsulto.click/. you hear a song with no title
+or other spoilers and answer "ai or nah?". either way, the page then
+reveals the handmade instrumental the song was built from, asks
+again, and the reveal is always that it was AI — only the tone
+varies depending on how you answered. it ends with links to both
+tracks and an offer to try again.
 
-a quiz that is a trap with one exit. play a song with no title
-spoilers, ask ai or nah. whichever way they answer, lean in and
-reveal the handmade instrumental it was built from (soundcloud
-embed, with its date). ask again. the reveal is always
-"it's definitely ai." — the tone varies by path. then the suno
-link, the pair named, and "wanna try again?"
+the point it is making: handing a producer or rapper a beat and
+getting a song back is also "i fed it a beat and it did the rest."
+the creative seed is still planted either way; a collaborator is a
+tool with a poorly defined control surface.
 
-the point: "i fed it a beat and it did the rest" is what happens
-when you feed a rapper a beat, or hand another producer a beat.
-the creative seed is still planted. a collaborator is a tool with
-a poorly defined control surface.
+## how it works
 
-first pair: **smeldo** (lofi-blowfly, soundcloud, 2017-03-15,
-6:07) -> **on the m00n** (suno cover, 2026-04-04, 4:02).
-rotation comes when oz drops more pairs; data lives in a `PAIRS`
-array in `assets/quiz.js` so adding one is one entry.
+- the quiz is a pure state machine in `assets/quiz.js` (no DOM):
+  ask, reveal the instrumental, ask again, reveal. `assets/app.js`
+  renders it in the browser.
+- each round is a pair: an AI song (streamed from
+  audio.casuconsulto.click, with a link to the original on Suno) and
+  the human-made instrumental behind it (embedded from SoundCloud,
+  with its date). pairs live in the `PAIRS` array in
+  `assets/quiz.js`; adding a round is adding one entry, and restart
+  rotates through the array.
+- the current (only) pair is "smeldo" by lofi-blowfly (SoundCloud,
+  2017) and its Suno cover "on the m00n".
 
-## shape
+## structure
 
-static site, no build step, no external fonts (system stacks
-only). the site itself is the static fallback: same files serve
-preview, the prod ingest bundle, and a local open. audio streams
-from audio.casuconsulto.click; the instrumental is a soundcloud
-embed. canonical (`ai-or-nah.casuconsulto.click`) is a vercel
-shell whose `middleware.js` asks the ssr/budget layer for the
-prod/preview switch mode per request (deploy-budget
-docs/toggle.md): prod rewrites to the ssr router's ingest bundle,
-preview detours to `ai-or-nah.preview.casuconsulto.click`.
-switch defaults to preview; flipping to prod is oz's release act.
+- `index.html`, `assets/style.css` — the page; static, no build
+  step, system font stacks only.
+- `assets/quiz.js` — quiz flow and pair data.
+- `assets/app.js` — browser rendering.
+- `middleware.js`, `vercel.json`, `casu.json` — hosting/routing
+  configuration for casuconsulto.click (see below).
+- `tests/quiz.test.js` — tests for the state machine.
 
-## tests
+## run it
+
+any static file server works, for example:
+
+```
+python3 -m http.server 8000
+# then open http://localhost:8000/
+```
+
+tests (Node.js, no dependencies to install):
 
 ```
 node --test
 ```
 
-flow state machine (`assets/quiz.js`) covered: all four answer
-paths, lean-in/reveal copy, restart rotation, invalid input.
+the tests cover all four answer paths, the lean-in/reveal wording,
+restart rotation, and invalid input.
 
-## deploys
+## hosting notes
 
-through the deployment driver only:
-
-```
-~/workspace/deploy-budget/driver/deploy.py ai-or-nah --channel preview \
-  --what ... --why-prod ... --verified ...
-```
-
-preview-first, always. prod is batched on oz's say.
+the canonical address is served through a small routing layer that
+can switch between a production copy and a preview copy
+(`ai-or-nah.preview.casuconsulto.click`); `middleware.js` asks that
+layer which mode is active per request. deployment is handled by
+the site's own deployment tooling, not from this repo alone —
+details and history in [docs/history.md](docs/history.md).
