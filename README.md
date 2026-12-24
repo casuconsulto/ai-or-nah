@@ -33,8 +33,9 @@ tool with a poorly defined control surface.
   step, system font stacks only.
 - `assets/quiz.js` — quiz flow and pair data.
 - `assets/app.js` — browser rendering.
-- `middleware.js`, `vercel.json`, `casu.json` — hosting/routing
-  configuration for casuconsulto.click (see below).
+- `casu.json` — registration metadata for oz's project complex.
+  `middleware.js` and `vercel.json` are retired artifacts from the
+  old hosting shape, not in the serving path (see below).
 - `tests/quiz.test.js` — tests for the state machine.
 
 ## run it
@@ -57,9 +58,12 @@ restart rotation, and invalid input.
 
 ## hosting notes
 
-the canonical address is served through a small routing layer that
-can switch between a production copy and a preview copy
-(`ai-or-nah.preview.casuconsulto.click`); `middleware.js` asks that
-layer which mode is active per request. deployment is handled by
-the site's own deployment tooling, not from this repo alone —
-details and history in [docs/history.md](docs/history.md).
+the canonical address is a caddy vhost handing requests to the ssr
+router (the shared server-side rendering/switch layer in the
+deploy-budget repo, docs/toggle.md there), which serves whichever
+side the prod/preview switch points at: the prod ingest bundle (a
+packaged copy of these files) or the preview origin at
+`ai-or-nah.preview.casuconsulto.click`. the switch currently points
+at prod; flipping it is oz's release act. deploys go through the
+deployment driver in deploy-budget, preview-first — details and
+history in [docs/history.md](docs/history.md).
